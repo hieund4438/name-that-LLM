@@ -5,7 +5,7 @@ License: **CC BY-SA 4.0**. Đường dẫn trên Kaggle: `/kaggle/input/competit
 | File | Số dòng (xấp xỉ) | Cột | Ghi chú |
 |---|---|---|---|
 | `train.csv` | ~2,699 đoạn văn trên 150 prompt | `id`, `prompt_id`, `text`, `model` | `model` là nhãn |
-| `test.csv` | ~4,000 đoạn văn | `id`, `text` | Prompt **không trùng** với train |
+| `test.csv` | 3 dòng placeholder, test thật ~4,000 dòng bị ẩn | `id`, `text` | Prompt **không trùng** với train |
 | `sample_submission.parquet` | | `id`, `model` | Mẫu định dạng nộp |
 
 Mỗi prompt có khoảng 18 câu trả lời (2,699 / 150 ≈ 18), tức gần như **mỗi mô hình trả lời mỗi prompt một lần**. Cấu trúc này giúp ích theo hai cách:

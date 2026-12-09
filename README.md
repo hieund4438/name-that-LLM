@@ -23,6 +23,7 @@ Bộ phân loại phải **tổng quát hoá sang prompt mới**, vì test dùng
 | [docs/timeline-rules.md](docs/timeline-rules.md) | Mốc thời gian, luật, giới hạn phần cứng |
 | [docs/project-structure.md](docs/project-structure.md) | Cấu trúc thư mục đề xuất và quy ước |
 | [docs/approach-ideas.md](docs/approach-ideas.md) | Các hướng tiếp cận ứng viên, xếp theo thứ tự thử |
+| [docs/data-analysis.md](docs/data-analysis.md) | Kết quả EDA và baseline TF-IDF (CV 0.326) |
 
 ## Nguồn và độ tin cậy
 
