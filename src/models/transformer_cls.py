@@ -112,6 +112,10 @@ def build_model(cfg: TrainConfig, tok, for_training: bool = True):
     elif cfg.use_lora and on_gpu:
         # Frozen base in fp16 halves memory; LoRA + head are cast to fp32 below.
         kw.update(_dtype_kw(torch.float16))
+    else:
+        # Full fine-tune: master weights must be fp32 (autocast does fp16 compute). transformers>=5
+        # loads the checkpoint dtype by default (deberta-v3 ships fp16), which breaks GradScaler.
+        kw.update(_dtype_kw(torch.float32))
     model = AutoModelForSequenceClassification.from_pretrained(cfg.model_name, **kw)
     model.config.pad_token_id = tok.pad_token_id
     if decoder:
@@ -132,6 +136,10 @@ def build_model(cfg: TrainConfig, tok, for_training: bool = True):
             if p.requires_grad:
                 p.data = p.data.float()
         model.print_trainable_parameters()
+    if for_training and not cfg.load_in_4bit:
+        for p in model.parameters():  # safety net: GradScaler refuses fp16 trainable params
+            if p.requires_grad and p.dtype != torch.float32:
+                p.data = p.data.float()
     if cfg.grad_checkpointing and for_training:
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         if cfg.use_lora:
