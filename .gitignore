@@ -1,0 +1,19 @@
+# Data and model artifacts (too large / license-bound, keep out of git)
+data/raw/*
+data/external/*
+data/processed/*
+models/*
+oof/*
+submissions/*.parquet
+!**/.gitkeep
+
+# Kaggle credentials
+.kaggle/
+kaggle.json
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
