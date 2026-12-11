@@ -7,7 +7,7 @@ CV: 5 fold StratifiedGroupKFold theo `prompt_id`, seed 42 (`src/data.py`). "Hung
 | exp001 | Baseline TF-IDF char_wb 1–4 + word 1–2, LogReg C=10 | 0.326 | 0.422 | | | Hungarian theo prompt thật: 0.423 |
 | exp001b | exp001 + 85 đặc trưng phong cách (`src/features.py`) | 0.341 | 0.423 | | ~2 phút CPU | Dùng trong notebook submit (`tfidf_style`) |
 | blend | exp001 + exp001b, blend hình học trên OOF | 0.370 | 0.479 | | | Trọng số học trên chính OOF, hơi lạc quan |
-| exp002 | DeBERTa-v3-base full FT (`configs/exp002_*`) | ? | ? | 0.371 (blend exp002 + tfidf_style, submit 2026-12-09) | ~15–20 phút (ước) | Chờ cv.json + dòng `info` của notebook submit để chẩn đoán |
+| exp002 | DeBERTa-v3-base full FT (`configs/exp002_*`), 6 epoch | 0.317 | 0.404 (Hungarian theo prompt thật) | 0.371 (blend exp002 + tfidf_style, 2026-12-09) | ~15–20 phút (ước) | org_acc 0.714. Yếu hơn TF-IDF ở cấp model; LB ≈ mức argmax nên nghi Hungarian không giúp trên test |
 | exp003 | DeBERTa-v3-large full FT | | | | | Chưa chạy |
 | exp004 | Qwen3-4B + LoRA r=16 | | | | | Chưa chạy |
 | exp005 | Qwen3-8B + QLoRA 4-bit | | | | | Chưa chạy |
