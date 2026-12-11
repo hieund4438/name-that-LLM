@@ -1,0 +1,17 @@
+# DeBERTa-v3-large, full fine-tune. ~35-45 min/fold on one T4. Lower lr, more stable with grad ckpt.
+exp_id: exp003_deberta_v3_large
+model_name: microsoft/deberta-v3-large
+use_lora: false
+max_len: 512
+batch_size: 4
+grad_accum: 4
+eval_batch_size: 16
+epochs: 5
+lr: 1.0e-5
+head_lr: 1.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+label_smoothing: 0.05
+grad_checkpointing: true
+fp16: true
+select_best: true

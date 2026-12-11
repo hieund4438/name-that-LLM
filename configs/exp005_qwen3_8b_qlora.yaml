@@ -1,0 +1,23 @@
+# Qwen3-8B + QLoRA (4-bit nf4, needs bitsandbytes). ~60-80 min/fold on one T4.
+# For the offline submit notebook, bitsandbytes must be importable (preinstalled or a wheel dataset).
+exp_id: exp005_qwen3_8b_qlora
+model_name: Qwen/Qwen3-8B
+use_lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+load_in_4bit: true
+max_len: 512
+batch_size: 4
+grad_accum: 4
+eval_batch_size: 16
+epochs: 2
+lr: 1.0e-4
+head_lr: 1.0e-4
+weight_decay: 0.0
+warmup_ratio: 0.05
+label_smoothing: 0.05
+grad_checkpointing: true
+fp16: true
+select_best: true

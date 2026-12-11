@@ -1,0 +1,24 @@
+# Qwen3-4B + LoRA, fp16 frozen base on one T4 (16 GB). ~30-40 min/fold.
+# model_name: HF id when internet is on, or the Kaggle Models dir, e.g.
+#   /kaggle/input/qwen-3/transformers/4b/1
+exp_id: exp004_qwen3_4b_lora
+model_name: Qwen/Qwen3-4B
+use_lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+load_in_4bit: false
+max_len: 512
+batch_size: 4
+grad_accum: 4
+eval_batch_size: 16
+epochs: 3
+lr: 1.0e-4
+head_lr: 1.0e-4
+weight_decay: 0.0
+warmup_ratio: 0.05
+label_smoothing: 0.05
+grad_checkpointing: true
+fp16: true
+select_best: true

@@ -24,6 +24,8 @@ Bộ phân loại phải **tổng quát hoá sang prompt mới**, vì test dùng
 | [docs/project-structure.md](docs/project-structure.md) | Cấu trúc thư mục đề xuất và quy ước |
 | [docs/approach-ideas.md](docs/approach-ideas.md) | Các hướng tiếp cận ứng viên, xếp theo thứ tự thử |
 | [docs/data-analysis.md](docs/data-analysis.md) | Kết quả EDA và baseline TF-IDF (CV 0.326) |
+| [docs/kaggle-guide.md](docs/kaggle-guide.md) | **Cách chạy pipeline fine-tune trên Kaggle GPU** (notebook train + submit) |
+| [docs/experiments.md](docs/experiments.md) | Nhật ký thí nghiệm và điểm CV |
 
 ## Nguồn và độ tin cậy
 

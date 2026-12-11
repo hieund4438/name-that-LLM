@@ -1,5 +1,15 @@
 pandas
 pyarrow
 numpy
+scipy
 scikit-learn
+pyyaml
 kaggle
+# deep models (Kaggle GPU images already ship torch/transformers; peft is installed by the train notebook)
+torch
+transformers>=4.51   # Qwen3 support
+peft
+tokenizers
+# optional
+bitsandbytes; platform_system == "Linux"   # only for 4-bit QLoRA (exp005)
+nbformat                                    # scripts/build_kaggle_notebooks.py

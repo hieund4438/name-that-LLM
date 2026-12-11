@@ -1,0 +1,16 @@
+# DeBERTa-v3-base, full fine-tune. ~10-15 min/fold on one T4.
+exp_id: exp002_deberta_v3_base
+model_name: microsoft/deberta-v3-base   # or a Kaggle input dir, e.g. /kaggle/input/deberta-v3-base
+use_lora: false
+max_len: 512
+batch_size: 8
+grad_accum: 2
+eval_batch_size: 32
+epochs: 6
+lr: 3.0e-5
+head_lr: 3.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.1
+label_smoothing: 0.05
+fp16: true
+select_best: true
