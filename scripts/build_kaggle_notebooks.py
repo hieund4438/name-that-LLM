@@ -168,6 +168,8 @@ for c in sorted(glob.glob("/kaggle/input/**/models/*/config.yaml", recursive=Tru
     if d.name not in EXCLUDE and (d / "oof_probs.npy").exists() and list(d.glob("fold*/")):
         exps.setdefault(d.name, d)
 print("experiments found:", {k: str(v) for k, v in exps.items()})
+for k, d in exps.items():  # CV of each experiment, as written by the train notebook
+    print(k, open(d / "cv.json").read() if (d / "cv.json").exists() else "(no cv.json)")
 '''
 
 SUBMIT_DATA = '''import numpy as np, pandas as pd
